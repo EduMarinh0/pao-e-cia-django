@@ -1,0 +1,3 @@
+{% extends 'loja/base.html' %}
+{% block title %}Pedido recebido | Pão & Cia{% endblock %}
+{% block content %}<div class="empty success"><div>✓</div><p class="eyebrow">PEDIDO REGISTRADO</p><h1>Obrigado, {{ order.customer_name }}!</h1><p>Seu pedido <strong>#{{ order.id }}</strong> foi registrado com sucesso.</p><p>Forma de recebimento: {{ order.fulfillment }}.</p><p>Total: <strong>R$ {{ order.total|floatformat:2 }}</strong></p><a class="btn" href="{% url 'products' %}">Voltar aos produtos</a></div>{% endblock %}

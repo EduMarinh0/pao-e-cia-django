@@ -1,0 +1,8 @@
+{% extends 'loja/base.html' %}
+{% block title %}Pão & Cia | Início{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">FEITO COM CARINHO TODOS OS DIAS</p><h1>O sabor de uma padaria pertinho de você.</h1><p>Confira nossos produtos e faça seu pedido sem precisar enfrentar filas.</p><a class="btn" href="{% url 'products' %}">Ver produtos</a></div><div class="hero-art">🥐<br><span>Fresquinho<br>todos os dias</span></div></section>
+<section class="section-head"><div><p class="eyebrow">ESCOLHAS DA CASA</p><h2>Mais pedidos</h2></div><a href="{% url 'products' %}">Ver catálogo →</a></section>
+<div class="grid">{% for product in featured %}<article class="product-card"><div class="food-icon">{% if product.category == 'Pães' %}🥖{% elif product.category == 'Bolos' %}🍰{% elif product.category == 'Salgados' %}🥟{% else %}☕{% endif %}</div><div class="product-info"><span class="category">{{ product.category }}</span><h3>{{ product.name }}</h3><p>{{ product.description }}</p><div class="buy-row"><strong>R$ {{ product.price|floatformat:2 }}</strong><form method="post" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="small-btn">Adicionar</button></form></div></div></article>{% empty %}<p>Cadastre produtos pelo painel administrativo para exibi-los aqui.</p>{% endfor %}</div>
+<section class="callout"><div><h2>Seu pedido, do seu jeito.</h2><p>Escolha os produtos e selecione entrega ou retirada.</p></div><a class="btn light" href="{% url 'products' %}">Fazer pedido</a></section>
+{% endblock %}

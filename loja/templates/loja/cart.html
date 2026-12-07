@@ -1,0 +1,4 @@
+{% extends 'loja/base.html' %}
+{% block title %}Carrinho | Pão & Cia{% endblock %}
+{% block content %}<div class="page-title"><p class="eyebrow">SEU PEDIDO</p><h1>Carrinho</h1></div>
+{% if rows %}<div class="panel">{% for row in rows %}<div class="cart-row"><div><strong>{{ row.product.name }}</strong><small>{{ row.quantity }} × R$ {{ row.product.price|floatformat:2 }}</small></div><strong>R$ {{ row.subtotal|floatformat:2 }}</strong><form method="post" action="{% url 'remove_from_cart' row.product.id %}">{% csrf_token %}<button class="remove-btn">Remover</button></form></div>{% endfor %}<div class="total"><span>Total</span><strong>R$ {{ total|floatformat:2 }}</strong></div><a class="btn" href="{% url 'checkout' %}">Continuar</a></div>{% else %}<div class="empty"><div>🛒</div><h2>Seu carrinho está vazio</h2><p>Escolha alguns produtos para começar.</p><a class="btn" href="{% url 'products' %}">Ver produtos</a></div>{% endif %}{% endblock %}
